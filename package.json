@@ -1,0 +1,20 @@
+{
+  "name": "ai-clipper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Upload a long video, get AI-picked short clips exported for Shorts, Reels and TikTok.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.mjs",
+    "dev": "node server/index.mjs",
+    "postinstall": "node scripts/ensure-ffmpeg.mjs && node scripts/ensure-ytdlp.mjs"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "ffmpeg-static": "^5.2.0",
+    "ffprobe-static": "^3.1.0"
+  }
+}

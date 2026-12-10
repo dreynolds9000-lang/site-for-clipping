@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Clipex AI — long videos in, short clips out</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23ccf34f'/%3E%3Cpath d='M38 30l28 20-28 20z' fill='%23141a05'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/">
+          <span class="mark" aria-hidden="true"></span>
+          <span>Clipex AI</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a class="nav-link active" href="/">Home</a>
+          <a class="nav-link" href="/tools">Tools</a>
+          <a class="nav-link" href="/pricing">Pricing</a>
+          <a class="nav-link" href="/payment">Payment</a>
+          <a class="nav-link" href="/contact">Contact</a>
+        </nav>
+        <div class="nav-right">
+          <a class="nav-link" id="authLink" href="/login">Sign in</a>
+          <a class="plan-pill" id="planPill" href="/pricing" hidden>
+            <span class="dot" aria-hidden="true"></span>
+            <span id="planPillText">Free plan</span>
+          </a>
+          <button class="btn btn-ghost btn-sm" id="newVideoBtn" hidden>New video</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Clipex AI</p>
+          <h1>Long videos in.<br /><span class="highlight">Clips that hit</span> out.</h1>
+          <p class="lede">
+            Drop in a podcast, interview, stream or vlog. Clipex AI finds the strongest moments, cuts them
+            to length, and renders vertical versions ready for Shorts, Reels and TikTok.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#drop">Upload a video</a>
+            <a class="btn btn-ghost" href="/pricing">See pricing</a>
+          </div>
+          <ul class="proof">
+            <li>No timeline, no scrubbing — the best moments are picked for you.</li>
+            <li>Vertical 9:16 exports with burned-in captions on paid plans.</li>
+            <li>Free monthly allowance, no card required.</li>
+          </ul>
+        </div>
+
+        <div class="upload-card" id="drop">
+          <div class="upload-head">
+            <span class="mode" id="modeBadge" title="How clip selection works">checking…</span>
+            <span class="muted small" id="dzSub">MP4, MOV, MKV, WebM, AVI · up to 1 GB</span>
+          </div>
+          <label class="dropzone" id="dropzone" tabindex="0">
+            <input
+              type="file"
+              id="fileInput"
+              accept="video/mp4,video/quicktime,video/webm,video/x-matroska,video/x-m4v,.mp4,.mov,.m4v,.mkv,.webm,.avi"
+              hidden
+            />
+            <span class="dz-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 16V4m0 0L7 9m5-5 5 5" />
+                <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+              </svg>
+            </span>
+            <span class="dz-title">Drop a video, or click to browse</span>
+            <span class="dz-sub">Your file is processed on this server and deleted on schedule.</span>
+          </label>
+
+          <div class="link-row" id="linkRow" hidden>
+            <input
+              class="link-input"
+              id="linkInput"
+              type="url"
+              inputmode="url"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="or paste a YouTube link"
+              aria-label="YouTube video link"
+            />
+            <button class="btn" type="button" id="linkBtn">Clip link</button>
+          </div>
+
+          <div class="quota" id="quotaBar" hidden>
+            <div class="quota-top">
+              <span class="quota-plan" id="quotaPlan">Free plan</span>
+              <span class="quota-count" id="quotaCount"></span>
+            </div>
+            <div class="quota-track"><span id="quotaFill"></span></div>
+            <p class="quota-limits" id="quotaLimits"></p>
+          </div>
+
+          <p class="note" id="modeNote" hidden></p>
+        </div>
+      </section>
+
+      <section class="steps-section" aria-label="How it works">
+        <ul class="steps">
+          <li><span>01</span> Transcribe &amp; understand</li>
+          <li><span>02</span> Score the best moments</li>
+          <li><span>03</span> Cut, crop &amp; caption</li>
+        </ul>
+      </section>
+
+      <section class="home-tools" aria-label="More tools">
+        <div class="home-tools-copy">
+          <p class="eyebrow">Also in the tool shed</p>
+          <h2>Captions off. Watermarks gone. Subtitles on.</h2>
+          <p class="lede">
+            Three small tools for the videos that do not need a full remix. Pick one, answer one
+            question, download the file.
+          </p>
+        </div>
+        <ul class="home-tools-list">
+          <li>
+            <a href="/tools#caption-remover">
+              <strong>Caption remover</strong>
+              <span>Cut the burned-in captions away, or blur the strip.</span>
+            </a>
+          </li>
+          <li>
+            <a href="/tools#watermark-remover">
+              <strong>Watermark remover</strong>
+              <span>Cover a corner logo without a timeline.</span>
+            </a>
+          </li>
+          <li>
+            <a href="/tools#subtitle-maker">
+              <strong>Subtitle maker</strong>
+              <span>Burned captions plus a reusable .srt file.</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="panel" id="progressPanel" hidden>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow" id="progressFile">Uploading…</p>
+            <h2 id="progressTitle">Working on it</h2>
+          </div>
+          <span class="pct" id="progressPct">0%</span>
+        </div>
+        <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+        <p class="muted" id="progressMsg">Starting…</p>
+      </section>
+
+      <section class="results" id="results" hidden>
+        <div class="results-head">
+          <div>
+            <p class="eyebrow">Ready to post</p>
+            <h2 id="resultsTitle">Clips</h2>
+          </div>
+          <p class="muted" id="resultsMeta"></p>
+        </div>
+        <div class="top-pick" id="topPick" hidden>
+          <span class="top-pick-tag">🏆 Top pick</span>
+          <div class="top-pick-copy">
+            <strong id="topPickTitle"></strong>
+            <p id="topPickWhy"></p>
+          </div>
+          <span class="top-pick-score" id="topPickScore"></span>
+        </div>
+        <div class="warnings" id="warnings" hidden></div>
+        <div class="grid" id="clipGrid"></div>
+      </section>
+
+      <section class="error-card" id="errorCard" hidden>
+        <h2>😵 That didn’t work</h2>
+        <p id="errorText"></p>
+        <button class="btn btn-primary" id="errorRetry">Try another video</button>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <span>© 2026 Clipex AI</span>
+        <div class="footer-links">
+          <a href="/pricing">Pricing</a>
+          <a href="/payment">Payment</a>
+          <a href="/contact">Contact</a>
+          <a href="/terms">Terms</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/refund">Refunds</a>
+          <span id="footerMeta">Rendering with ffmpeg</span>
+        </div>
+      </div>
+    </footer>
+
+    <template id="clipTemplate">
+      <article class="clip">
+        <div class="preview-wrap">
+          <span class="score" data-role="score">0</span>
+          <span class="best-tag" data-role="best" hidden>🏆 Top pick</span>
+          <video class="preview" preload="metadata" playsinline controls muted></video>
+        </div>
+        <div class="clip-body">
+          <h3 data-role="title"></h3>
+          <p class="hook" data-role="hook"></p>
+          <p class="meta" data-role="meta"></p>
+          <div class="clip-scores" data-role="scores"></div>
+          <div class="actions">
+            <button class="primary" data-role="download-original">⬇️ Download cut</button>
+            <button class="secondary" data-role="download-vertical">Vertical 9:16</button>
+          </div>
+          <p class="status" data-role="status"></p>
+        </div>
+      </article>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

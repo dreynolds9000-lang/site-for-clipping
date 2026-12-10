@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tools — Clipex AI</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23ccf34f'/%3E%3Cpath d='M38 30l28 20-28 20z' fill='%23141a05'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/">
+          <span class="mark" aria-hidden="true"></span>
+          <span>Clipex AI</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a class="nav-link" href="/">Home</a>
+          <a class="nav-link active" href="/tools">Tools</a>
+          <a class="nav-link" href="/pricing">Pricing</a>
+          <a class="nav-link" href="/payment">Payment</a>
+          <a class="nav-link" href="/contact">Contact</a>
+        </nav>
+        <div class="nav-right">
+          <a class="nav-link" id="authLink" href="/login">Sign in</a>
+          <a class="plan-pill" id="planPill" href="/pricing" hidden>
+            <span class="dot" aria-hidden="true"></span>
+            <span id="planPillText">Free plan</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-head tools-head">
+        <p class="eyebrow">The tool shed</p>
+        <h1>Three dirty jobs, handled.</h1>
+        <p class="lede">
+          No five-step wizard. Pick a video, answer one question, get a file back. Each run uses one
+          video from your monthly allowance, and the file is deleted on your plan’s schedule.
+        </p>
+      </section>
+
+      <section class="tools-grid" id="toolsGrid">
+        <article class="tool-card" id="caption-remover">
+          <span class="tool-number" aria-hidden="true">01</span>
+          <h2>Caption remover</h2>
+          <p>
+            Burned-in captions fighting your own language or font? Cut the strip off the bottom, or
+            blur it if you want to keep the full frame.
+          </p>
+          <form class="tool-form" data-tool="caption-remover" novalidate>
+            <label class="mini-drop" data-role="drop">
+              <input type="file" name="file" accept="video/mp4,video/quicktime,video/webm,video/x-matroska,video/x-m4v,.mp4,.mov,.m4v,.mkv,.webm,.avi" hidden required />
+              <span class="clip-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+              <span data-role="filename">Choose a video</span>
+            </label>
+            <label class="tool-field">
+              What should happen?
+              <select name="mode">
+                <option value="trim">Cut the strip away</option>
+                <option value="blur">Blur the strip</option>
+              </select>
+            </label>
+            <label class="tool-field">
+              How tall is the caption band? <span data-role="bandLabel">20%</span>
+              <input type="range" name="band" min="10" max="40" step="1" value="20" />
+            </label>
+            <button class="btn btn-primary" type="submit">Clean the captions</button>
+            <p class="tool-note">Cut mode makes the video shorter by the band you choose.</p>
+          </form>
+          <div class="tool-run" data-role="run" hidden>
+            <div class="bar"><div class="bar-fill" data-role="bar" style="width: 0%"></div></div>
+            <p class="tool-status" data-role="status">Starting…</p>
+          </div>
+        </article>
+
+        <article class="tool-card" id="watermark-remover">
+          <span class="tool-number" aria-hidden="true">02</span>
+          <h2>Watermark remover</h2>
+          <p>
+            That logo in the corner of a reposted clip? Cover it. Works best on small, static marks
+            that stay in one place.
+          </p>
+          <form class="tool-form" data-tool="watermark-remover" novalidate>
+            <label class="mini-drop" data-role="drop">
+              <input type="file" name="file" accept="video/mp4,video/quicktime,video/webm,video/x-matroska,video/x-m4v,.mp4,.mov,.m4v,.mkv,.webm,.avi" hidden required />
+              <span class="clip-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+              <span data-role="filename">Choose a video</span>
+            </label>
+            <label class="tool-field">
+              Which corner is it in?
+              <select name="corner">
+                <option value="tr">Top right</option>
+                <option value="tl">Top left</option>
+                <option value="br">Bottom right</option>
+                <option value="bl">Bottom left</option>
+              </select>
+            </label>
+            <label class="tool-field">
+              How much should I cover? <span data-role="sizeLabel">16%</span>
+              <input type="range" name="size" min="8" max="30" step="1" value="16" />
+            </label>
+            <button class="btn btn-primary" type="submit">Cover the watermark</button>
+            <p class="tool-note">Cover more than the mark itself, or its edge will still show.</p>
+          </form>
+          <div class="tool-run" data-role="run" hidden>
+            <div class="bar"><div class="bar-fill" data-role="bar" style="width: 0%"></div></div>
+            <p class="tool-status" data-role="status">Starting…</p>
+          </div>
+        </article>
+
+        <article class="tool-card" id="subtitle-maker">
+          <span class="tool-number" aria-hidden="true">03</span>
+          <h2>Subtitle maker</h2>
+          <p>
+            Big readable subtitles burned into the video, plus an <code>.srt</code> file you can
+            reuse elsewhere. Paste a script, or let the AI listen.
+          </p>
+          <form class="tool-form" data-tool="subtitle-maker" novalidate>
+            <label class="mini-drop" data-role="drop">
+              <input type="file" name="file" accept="video/mp4,video/quicktime,video/webm,video/x-matroska,video/x-m4v,.mp4,.mov,.m4v,.mkv,.webm,.avi" hidden required />
+              <span class="clip-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+              <span data-role="filename">Choose a video</span>
+            </label>
+            <label class="tool-field">
+              Paste your script (optional)
+              <textarea
+                name="script"
+                rows="3"
+                maxlength="5000"
+                placeholder="One line per sentence works best. Leave empty to transcribe the audio."
+              ></textarea>
+            </label>
+            <button class="btn btn-primary" type="submit">Make subtitles</button>
+            <p class="tool-note" data-role="aiNote">Leave the script empty to transcribe speech.</p>
+          </form>
+          <div class="tool-run" data-role="run" hidden>
+            <div class="bar"><div class="bar-fill" data-role="bar" style="width: 0%"></div></div>
+            <p class="tool-status" data-role="status">Starting…</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel tool-result" id="toolResult" hidden>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow" id="toolResultFile">File</p>
+            <h2 id="toolResultTitle">Working…</h2>
+          </div>
+          <span class="pct" id="toolResultPct">0%</span>
+        </div>
+        <div class="bar"><div class="bar-fill" id="toolResultBar"></div></div>
+        <p class="tool-status" id="toolResultMsg" role="status">Starting…</p>
+
+        <div id="toolResultDone" hidden>
+          <video class="tool-result-video" id="toolResultVideo" controls playsinline></video>
+          <div class="tool-actions">
+            <a class="btn btn-primary" id="toolDownloadVideo" href="#" download>⬇️ Download the video</a>
+            <a class="btn btn-ghost" id="toolDownloadSrt" href="#" download hidden>Download .srt</a>
+            <button class="btn btn-ghost" id="toolRunAnother" type="button">↺ Run another</button>
+          </div>
+          <p class="fineprint" id="toolResultNotes"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <span>© 2026 Clipex AI</span>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/pricing">Pricing</a>
+          <a href="/contact">Contact</a>
+          <a href="/terms">Terms</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/refund">Refunds</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

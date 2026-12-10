@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Payment — Clipex AI</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23ccf34f'/%3E%3Cpath d='M38 30l28 20-28 20z' fill='%23141a05'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/">
+          <span class="mark" aria-hidden="true"></span>
+          <span>Clipex AI</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a class="nav-link" href="/">Home</a>
+          <a class="nav-link" href="/tools">Tools</a>
+          <a class="nav-link" href="/pricing">Pricing</a>
+          <a class="nav-link active" href="/payment">Payment</a>
+          <a class="nav-link" href="/contact">Contact</a>
+        </nav>
+        <div class="nav-right">
+          <a class="nav-link" id="authLink" href="/login">Sign in</a>
+          <a class="plan-pill" id="planPill" href="/pricing" hidden>
+            <span class="dot" aria-hidden="true"></span>
+            <span id="planPillText">Free plan</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-head">
+        <p class="eyebrow">Payment</p>
+        <h1>Choose a plan and check out</h1>
+        <p class="lede">
+          Pick a paid tier, choose monthly or yearly, and pay securely. Your new allowance starts as
+          soon as the payment clears.
+        </p>
+      </section>
+
+      <section class="checkout">
+        <form class="checkout-grid" id="payForm" novalidate>
+          <div class="checkout-main">
+            <div class="checkout-block">
+              <h2 class="block-title">1. Choose a plan</h2>
+              <div class="seg" id="payInterval" role="radiogroup" aria-label="Billing period">
+                <label>
+                  <input type="radio" name="interval" value="month" checked />
+                  <span>Monthly</span>
+                </label>
+                <label>
+                  <input type="radio" name="interval" value="year" />
+                  <span>Yearly <span class="seg-save">2 months free</span></span>
+                </label>
+              </div>
+              <div class="pay-plans" id="checkoutPlans">
+                <p class="muted small">Loading plans…</p>
+              </div>
+            </div>
+
+            <div class="checkout-block">
+              <h2 class="block-title">2. Payment details</h2>
+              <p class="demo-banner" id="payBanner" hidden></p>
+              <div class="field">
+                <label for="payEmail">Email for the receipt and payment link</label>
+                <input
+                  id="payEmail"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  maxlength="160"
+                  placeholder="you@example.com"
+                  required
+                />
+              </div>
+              <div class="pay-method">
+                <span>Card, Apple Pay, Google Pay</span>
+                <span class="muted small" id="payMethodNote">Secure hosted checkout</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="order-card">
+            <p class="eyebrow">Order summary</p>
+            <div class="order-line">
+              <span id="sumPlan">Plan</span>
+              <strong id="sumPrice">$0/mo</strong>
+            </div>
+            <p class="order-sub" id="sumTagline"></p>
+            <div class="order-line muted">
+              <span>Due today</span>
+              <span id="sumDue">$0.00</span>
+            </div>
+            <div class="order-total">
+              <span id="sumCadence">Monthly total</span>
+              <strong id="sumTotal">$0</strong>
+            </div>
+            <button class="btn btn-primary" type="submit" id="payBtn">Continue to checkout</button>
+            <p class="fineprint" id="payFineprint">
+              You’ll be redirected to Stripe’s secure checkout. Cancel any time from your receipt.
+            </p>
+            <p class="form-status" id="payStatus" role="status" hidden></p>
+          </aside>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <span>© 2026 Clipex AI</span>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/pricing">Pricing</a>
+          <a href="/contact">Contact</a>
+          <a href="/terms">Terms</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/refund">Refunds</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

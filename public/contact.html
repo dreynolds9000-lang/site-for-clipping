@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact — Clipex AI</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23ccf34f'/%3E%3Cpath d='M38 30l28 20-28 20z' fill='%23141a05'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/">
+          <span class="mark" aria-hidden="true"></span>
+          <span>Clipex AI</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a class="nav-link" href="/">Home</a>
+          <a class="nav-link" href="/tools">Tools</a>
+          <a class="nav-link" href="/pricing">Pricing</a>
+          <a class="nav-link" href="/payment">Payment</a>
+          <a class="nav-link active" href="/contact">Contact</a>
+        </nav>
+        <div class="nav-right">
+          <a class="nav-link" id="authLink" href="/login">Sign in</a>
+          <a class="plan-pill" id="planPill" href="/pricing" hidden>
+            <span class="dot" aria-hidden="true"></span>
+            <span id="planPillText">Free plan</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-head">
+        <p class="eyebrow">Contact</p>
+        <h1>Talk to the people behind Clipex AI</h1>
+        <p class="lede">
+          Questions about a render, your plan, or clipping at scale? Send a message straight to our
+          inbox and we’ll get back to you. Product support for paid plans is answered first.
+        </p>
+      </section>
+
+      <section class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-card">
+            <span class="contact-card-emoji" aria-hidden="true">🛠️</span>
+            <p class="eyebrow">Support</p>
+            <strong id="supportEmail">Send us a message</strong>
+            <p>Help with uploads, exports, captions and clip quality.</p>
+            <a id="supportLink" href="/contact" hidden>Write to support</a>
+          </div>
+          <div class="contact-card">
+            <span class="contact-card-emoji" aria-hidden="true">🧾</span>
+            <p class="eyebrow">Billing</p>
+            <strong id="billingEmail">Ask us with the form</strong>
+            <p>Plan changes, invoices and anything about your monthly allowance.</p>
+            <a id="billingLink" href="/contact" hidden>Contact billing</a>
+          </div>
+          <div class="contact-card">
+            <span class="contact-card-emoji" aria-hidden="true">⏱️</span>
+            <p class="eyebrow">Response times</p>
+            <strong>Within one business day</strong>
+            <p>Monday to Friday, 9:00–18:00 UTC. Studio and Pro requests are handled first.</p>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="contactName">Your name</label>
+              <input id="contactName" name="name" type="text" autocomplete="name" maxlength="80" required />
+            </div>
+            <div class="field">
+              <label for="contactEmail">Email</label>
+              <input id="contactEmail" name="email" type="email" autocomplete="email" maxlength="160" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="contactTopic">What is this about?</label>
+            <select id="contactTopic" name="topic">
+              <option>Product support</option>
+              <option>Billing and plans</option>
+              <option>Clip quality feedback</option>
+              <option>Partnerships</option>
+              <option>Something else</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="contactMessage">Message</label>
+            <textarea
+              id="contactMessage"
+              name="message"
+              rows="7"
+              maxlength="4000"
+              placeholder="Tell us what happened, which plan you’re on, and (if it helps) the name of the file you uploaded."
+              required
+            ></textarea>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Send message</button>
+          <p class="fineprint form-hint">Your message is emailed to our team and archived on our server.</p>
+          <p class="form-status" id="contactStatus" role="status" hidden></p>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <span>© 2026 Clipex AI</span>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/pricing">Pricing</a>
+          <a href="/terms">Terms</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/refund">Refunds</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
